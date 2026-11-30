@@ -163,6 +163,7 @@ html[dir="rtl"] .big, html[dir="rtl"] .about h2, html[dir="rtl"] .track span {
   text-transform: none;
   letter-spacing: 0;
 }
+html[dir="rtl"] .big { line-height: 1.18; font-weight: 700; }
 html[dir="rtl"] .track span { font-size: 1.35rem; }
 /* Keep portrait phone demos at their natural ratio inside the project card. */
 .project .thumb:has(video) { height: auto; aspect-ratio: 406 / 720; background: #111; }
