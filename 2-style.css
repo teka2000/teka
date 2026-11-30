@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap");
 :root{--bg:#222222;--bg2:#1a1a1a;--panel:#2b2b2b;--line:#3a3a3a;--lime:#89E900;--lime-dim:#5da300;--txt:#f4f4f0;--mut:#a8a8a0;--rgb:137,233,0;--ink:#161a08;--navA:#222222E6;--navB:#22222200;--ghost:#2b2b2b99;--c1:#2b2b2b;--c2:#242424;--t1:#2e3a1a;--t2:#1a1a1a;--v1:#3a4d10;--v2:#222222}
 html[data-theme=forest]{--bg:#064734;--bg2:#04362a;--panel:#0a5640;--line:#1d6e54;--lime:#E0FFC3;--lime-dim:#a9d98a;--mut:#a9c9b6;--rgb:224,255,195;--ink:#064734;--navA:#064734E6;--navB:#06473400;--ghost:#0a564099;--c1:#0a5640;--c2:#08503b;--t1:#0d6048;--t2:#04362a;--v1:#14705a;--v2:#064734}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -155,3 +156,14 @@ html[dir=rtl] .nav nav a:not(.pill)::after{transform-origin:right}
 .about h2::after{transform-origin:left;animation:grow 1.2s .2s both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
 .chip.wip{background:var(--lime);color:var(--ink);border-color:var(--lime);font-weight:700}
+
+/* Arabic display text and moving skill strip: use Cairo, which preserves Arabic dots. */
+html[dir="rtl"] .big, html[dir="rtl"] .about h2, html[dir="rtl"] .track span {
+  font-family: "Cairo", "Noto Sans Arabic", Tahoma, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+html[dir="rtl"] .track span { font-size: 1.35rem; }
+/* Keep portrait phone demos at their natural ratio inside the project card. */
+.project .thumb:has(video) { height: auto; aspect-ratio: 406 / 720; background: #111; }
+.project .thumb video { display: block; width: 100%; height: 100%; object-fit: contain !important; }
