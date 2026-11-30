@@ -154,3 +154,4 @@ html[dir=rtl] .nav nav a:not(.pill)::after{transform-origin:right}
 .project:hover .thumb::after{transform:translateX(120%)}
 .about h2::after{transform-origin:left;animation:grow 1.2s .2s both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.chip.wip{background:var(--lime);color:var(--ink);border-color:var(--lime);font-weight:700}
