@@ -53,3 +53,17 @@ document.getElementById('langBtn').addEventListener('click',()=>setLang(root.lan
 const qs=new URLSearchParams(location.search);
 setTheme((qs.get('theme')||store.get('teka-theme','lime'))==='forest'?'forest':'lime');
 setLang((qs.get('lang')||store.get('teka-lang','en'))==='ar'?'ar':'en');
+
+// ---- polish: scroll progress bar + nav shadow + count-up stats ----
+(function(){
+ const bar=document.createElement('div');bar.id='prog';document.body.appendChild(bar);
+ const nav=document.querySelector('.nav');
+ function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';nav.style.boxShadow=scrollY>30?'0 10px 30px -18px rgba(0,0,0,.6)':'none'}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ document.querySelectorAll('.stat b').forEach(b=>{
+  const m=b.textContent.trim().match(/^(\d+)(\D*)$/);if(!m)return;
+  const end=+m[1],suf=m[2];let done=false;
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!done){done=true;o.disconnect();const t0=performance.now();
+   (function step(t){const p=Math.min(1,(t-t0)/1000);b.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)})(t0)}},{threshold:.6}).observe(b);
+ });
+})();
